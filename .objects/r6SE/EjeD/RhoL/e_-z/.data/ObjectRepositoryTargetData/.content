@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="mW_Scb51r0CGuiDLAbpxog" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="forwardhealth.wi.gov/WIPortal/Subsystem/eligibility/enrollment.aspx" CVScreenId="c9502469-04e7-4141-a48d-b104d7272867" CvType="AnyWordGroup" DesignTimeRectangle="499, 646, 103, 20" ElementType="Text" ElementVisibilityArgument="Interactive" Guid="5fdcc670-9080-49ec-945e-7c9b7ad639cb" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="59, 590, 1680, 23" FuzzySelectorArgument="&lt;webctrl aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;' tag='TABLE' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;&lt;webctrl class='iC_GroupBoxHeaderMiddle' type='' tag='TD' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Benefit Plan' /&gt;" Guid="3565caa2-82f2-4773-9122-4716e6d3538b" SearchSteps="FuzzySelector" />
+          <Target DesignTimeRectangle="39, 381, 1752, 199" FuzzySelectorArgument="&lt;webctrl class='iC_DataPanelTable' tag='TABLE' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;&lt;webctrl type='' class='' aaname='' tag='TD' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Member Information&amp;#x9;&amp;#xA;&amp;#x9;&amp;#xA;Member ID&amp;#xA;&amp;#x9;&amp;#x9;&amp;#xA;Name&amp;#xA;&amp;#x9;&amp;#xA;&amp;#xA;&amp;#xA;Date of Birth&amp;#xA;&amp;#x9;&amp;#x9;&amp;#xA;County&amp;#xA;&amp;#x9;&amp;#xA;&amp;#xA;Medicare Beneficiary ID&amp;#xA;&amp;#x9;&amp;#x9;&amp;#xA;Address' /&gt;" Guid="58aab690-ad20-4f23-8c58-509a9ac58022" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="01eb54ea5d0087042fdd92de03228b02.jpg" xmlns="">0zBrcDSuxA0-AqVWtHqyWyw</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">GetText</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

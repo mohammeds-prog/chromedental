@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="SppU2CPol0OBLA0VLgMs2w" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="forwardhealth.wi.gov/WIPortal/subsystem/eligibility/enrollment.aspx" DesignTimeRectangle="272, 341, 92, 21" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='SecureMenuTable' tag='TABLE' /&gt;&lt;webctrl aaname='Enrollment' tableRow='1' tag='SPAN' /&gt;" Guid="0b829292-4627-4c93-a540-0bb50f733835" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="c052365a2737ec59bebee02276db0093.jpg" xmlns="">0wvuQJfpuHkGjVBroFrESGA</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

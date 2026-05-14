@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="oWmFg4vU8E2QeWZSo-29hg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="forwardhealth.wi.gov/WIPortal/Subsystem/eligibility/enrollment.aspx" CVScreenId="e303a0b1-5897-4001-bb01-da23257231a0" CvType="AnyWordGroup" DesignTimeRectangle="606, 648, 81, 16" ElementType="Text" ElementVisibilityArgument="Interactive" Guid="9abfcfab-e8ef-4e0b-a08d-e9966683d681" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="59, 590, 1680, 23" FuzzySelectorArgument="&lt;webctrl aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;' tag='TABLE' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;&lt;webctrl class='iC_GroupBoxHeaderMiddle' type='' tag='TD' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Benefit Plan' /&gt;" Guid="ddbbd27d-8bb0-4c60-9b5e-7a042daffbfe" SearchSteps="FuzzySelector" />
+          <Target DesignTimeRectangle="59, 391, 1680, 22" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl class='iC_GroupBoxHeaderMiddle' type='' tag='TD' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Member Information' /&gt;" Guid="e8e9801b-a251-425b-9b4d-6409a31666e6" SearchSteps="FuzzySelector" />
+          <Target DesignTimeRectangle="350, 484, 67, 65" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl class='iC_Label' type='' aaname='' tag='TD' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Address' /&gt;" Guid="5480cd03-f33c-43b7-88cb-69a2624925b0" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="39a6544cd6ffc433906920f78f7329c9.jpg" xmlns="">0SRBypwGmFUOEN2ztdVhfRQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">GetText</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

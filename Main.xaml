@@ -1,0 +1,1341 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="UiPathEventConnector" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEvent" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEventObjectType" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathEventObjectId" Type="InArgument(x:String)" />
+    <x:Property Name="UiPathAdditionalEventData" Type="InArgument(x:String)" />
+    <x:Property Name="date_ofservice" Type="InArgument(x:String)" />
+    <x:Property Name="member_id" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Main.UiPathEventConnector>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.UiPathEventConnector>
+  <this:Main.UiPathEvent>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.UiPathEvent>
+  <this:Main.UiPathEventObjectType>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.UiPathEventObjectType>
+  <this:Main.UiPathEventObjectId>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.UiPathEventObjectId>
+  <this:Main.UiPathAdditionalEventData>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.UiPathAdditionalEventData>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.UIAutomationNext</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+      <x:String>Microsoft</x:String>
+      <x:String>Microsoft.Win32.SafeHandles</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Configuration.Assemblies</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.CodeDom.Compiler</x:String>
+      <x:String>System.Buffers</x:String>
+      <x:String>System.Buffers.Text</x:String>
+      <x:String>System.Buffers.Binary</x:String>
+      <x:String>System.Threading</x:String>
+      <x:String>System.Threading.Tasks</x:String>
+      <x:String>System.Threading.Tasks.Sources</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.Unicode</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Security.Principal</x:String>
+      <x:String>System.Security.Permissions</x:String>
+      <x:String>System.Security.Cryptography</x:String>
+      <x:String>System.Runtime</x:String>
+      <x:String>System.Runtime.Remoting</x:String>
+      <x:String>System.Runtime.ExceptionServices</x:String>
+      <x:String>System.Runtime.ConstrainedExecution</x:String>
+      <x:String>System.Runtime.Versioning</x:String>
+      <x:String>System.Runtime.Loader</x:String>
+      <x:String>System.Runtime.Intrinsics</x:String>
+      <x:String>System.Runtime.Intrinsics.Wasm</x:String>
+      <x:String>System.Runtime.Intrinsics.Arm</x:String>
+      <x:String>System.Runtime.Intrinsics.X86</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.InteropServices.ObjectiveC</x:String>
+      <x:String>System.Runtime.InteropServices.Marshalling</x:String>
+      <x:String>System.Runtime.InteropServices.ComTypes</x:String>
+      <x:String>System.Runtime.CompilerServices</x:String>
+      <x:String>System.Resources</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Reflection.Metadata</x:String>
+      <x:String>System.Reflection.Emit</x:String>
+      <x:String>System.IO.Enumeration</x:String>
+      <x:String>System.Diagnostics.SymbolStore</x:String>
+      <x:String>System.Diagnostics.Contracts</x:String>
+      <x:String>System.Diagnostics.CodeAnalysis</x:String>
+      <x:String>System.Diagnostics.Tracing</x:String>
+      <x:String>System.Collections.Concurrent</x:String>
+      <x:String>Internal</x:String>
+      <x:String>System.CodeDom</x:String>
+      <x:String>Microsoft.CSharp</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Linq.Expressions.Interpreter</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>UiPath.Workflow.Runtime</x:String>
+      <x:String>System.Activities.Tracking</x:String>
+      <x:String>System.Activities.Statements.Tracking</x:String>
+      <x:String>System.Activities.Runtime</x:String>
+      <x:String>System.Activities.Runtime.DurableInstancing</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Activities.ParallelTracking</x:String>
+      <x:String>System.Activities.Hosting</x:String>
+      <x:String>System.Activities.Persistence</x:String>
+      <x:String>System.Activities.DurableInstancing</x:String>
+      <x:String>System.ComponentModel.Design.Serialization</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Security.Authentication.ExtendedProtection</x:String>
+      <x:String>System.Timers</x:String>
+      <x:String>System.ComponentModel.Design</x:String>
+      <x:String>System.Xml.Schema</x:String>
+      <x:String>System.Xml.Xsl</x:String>
+      <x:String>System.Xml.Xsl.Runtime</x:String>
+      <x:String>System.Xml.XPath</x:String>
+      <x:String>System.Xml.Resolvers</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>Microsoft.CodeAnalysis</x:String>
+      <x:String>Microsoft.CodeAnalysis.FlowAnalysis</x:String>
+      <x:String>Microsoft.CodeAnalysis.Text</x:String>
+      <x:String>Microsoft.CodeAnalysis.Diagnostics</x:String>
+      <x:String>Microsoft.CodeAnalysis.Diagnostics.Telemetry</x:String>
+      <x:String>Microsoft.CodeAnalysis.Operations</x:String>
+      <x:String>Microsoft.CodeAnalysis.Emit</x:String>
+      <x:String>Microsoft.CodeAnalysis.VisualBasic</x:String>
+      <x:String>Microsoft.CodeAnalysis.VisualBasic.Syntax</x:String>
+      <x:String>Microsoft.VisualBasic.FileIO</x:String>
+      <x:String>System.Security.Authentication</x:String>
+      <x:String>System.Net.Cache</x:String>
+      <x:String>System.Net.NetworkInformation</x:String>
+      <x:String>System.Net.Security</x:String>
+      <x:String>System.Net.Sockets</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.CV</x:String>
+      <x:String>UiPath.CV.Activities</x:String>
+      <x:String>UiPath.CV.Activities.Interfaces</x:String>
+      <x:String>UiPath.Vision.OCR</x:String>
+      <x:String>UiPath.OCR.Contracts</x:String>
+      <x:String>UiPath.OCR.Contracts.Activities</x:String>
+      <x:String>UiPath.Core.Activities.OCR.Engines</x:String>
+      <x:String>UiPath.Semantic.Activities</x:String>
+      <x:String>UiPath.Semantic.Activities.Models</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualStudio.Validation</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography</AssemblyReference>
+      <AssemblyReference>System.Security.Principal.Windows</AssemblyReference>
+      <AssemblyReference>System.IO.MemoryMappedFiles</AssemblyReference>
+      <AssemblyReference>System.Diagnostics.Process</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Registry</AssemblyReference>
+      <AssemblyReference>System.IO.Pipes</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Net.WebClient</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.HttpListener</AssemblyReference>
+      <AssemblyReference>System.Net.WebProxy</AssemblyReference>
+      <AssemblyReference>System.Net.NameResolution</AssemblyReference>
+      <AssemblyReference>System.Net.WebHeaderCollection</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Net.Requests</AssemblyReference>
+      <AssemblyReference>System.Net.ServicePoint</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Threading.AccessControl</AssemblyReference>
+      <AssemblyReference>System.Threading</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Core</AssemblyReference>
+      <AssemblyReference>UiPath.Vision.Core</AssemblyReference>
+      <AssemblyReference>System.Threading.Tasks.Parallel</AssemblyReference>
+      <AssemblyReference>System.Text.Encoding.CodePages</AssemblyReference>
+      <AssemblyReference>System.Text.Encodings.Web</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Security.Claims</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography.Pkcs</AssemblyReference>
+      <AssemblyReference>System.Security.Cryptography.ProtectedData</AssemblyReference>
+      <AssemblyReference>System.Text.Json</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms.Design</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.CompilerServices.VisualC</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Resources.Writer</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>System.Diagnostics.StackTrace</AssemblyReference>
+      <AssemblyReference>System.Collections.Concurrent</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Net.Security</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Private.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xml.XPath.XDocument</AssemblyReference>
+      <AssemblyReference>Microsoft.CodeAnalysis</AssemblyReference>
+      <AssemblyReference>Microsoft.CodeAnalysis.CSharp</AssemblyReference>
+      <AssemblyReference>Microsoft.CodeAnalysis.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.CodeAnalysis.Features</AssemblyReference>
+      <AssemblyReference>System.Net.NetworkInformation</AssemblyReference>
+      <AssemblyReference>System.Net.Ping</AssemblyReference>
+      <AssemblyReference>System.Net.Sockets</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>UiPath.CV.Activities</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Contracts</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap:VirtualizedContainerService.HintSize="1281,7735" sap2010:WorkflowViewState.IdRef="Sequence_58">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="variable2" />
+      <Variable x:TypeArguments="x:Int32" Name="rowIndex" />
+      <Variable x:TypeArguments="x:String" Name="GROUP" />
+      <Variable x:TypeArguments="sd:DataTable" Name="excelDataTable" />
+      <Variable x:TypeArguments="x:String" Name="enddate" />
+      <Variable x:TypeArguments="x:String" Name="variable1" />
+      <Variable x:TypeArguments="x:String" Name="effectiveD" />
+      <Variable x:TypeArguments="x:String" Name="patientName" />
+      <Variable x:TypeArguments="x:String" Name="patientDOB" />
+      <Variable x:TypeArguments="x:String" Name="nameDOBCombined" />
+      <Variable x:TypeArguments="x:String" Name="outputFilePath" />
+      <Variable x:TypeArguments="x:String" Name="full_text" />
+      <Variable x:TypeArguments="x:Boolean" Name="Inactive" />
+      <Variable x:TypeArguments="x:Int32" Name="loopIndex" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:ManualTrigger Result="{x:Null}" DisplayName="Manual Trigger" sap:VirtualizedContainerService.HintSize="628,79" sap2010:WorkflowViewState.IdRef="ManualTrigger_7" />
+    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DisplayName="Read Excel file into DataTable" sap:VirtualizedContainerService.HintSize="628,227" sap2010:WorkflowViewState.IdRef="ReadRange_7">
+      <ui:ReadRange.DataTable>
+        <OutArgument x:TypeArguments="sd:DataTable">
+          <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="excelDataTable" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_1" />
+        </OutArgument>
+      </ui:ReadRange.DataTable>
+      <ui:ReadRange.SheetName>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_1">Sheet1</Literal>
+        </InArgument>
+      </ui:ReadRange.SheetName>
+      <ui:ReadRange.WorkbookPath>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_2">C:\Users\tsp-6\OneDrive\Desktop\Forward Health\Book1.xlsx</Literal>
+        </InArgument>
+      </ui:ReadRange.WorkbookPath>
+    </ui:ReadRange>
+    <ui:ForEachRow ColumnNames="{x:Null}" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="628,7406" sap2010:WorkflowViewState.IdRef="ForEachRow_6">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="626,7233" sap2010:WorkflowViewState.IdRef="Sequence_57">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Assign DisplayName="Extract member_id from DataTable row and assign to argument" sap:VirtualizedContainerService.HintSize="592,175" sap2010:WorkflowViewState.IdRef="Assign_26">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">
+                  <VisualBasicReference x:TypeArguments="x:String" ExpressionText="member_id" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_3" />
+                </OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">
+                  <VisualBasicValue x:TypeArguments="x:String" ExpressionText="CurrentRow(1).ToString()" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_2" />
+                </InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Extract date_ofservice from DataTable row and assign to argument" sap:VirtualizedContainerService.HintSize="592,175" sap2010:WorkflowViewState.IdRef="Assign_27">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">
+                  <VisualBasicReference x:TypeArguments="x:String" ExpressionText="date_ofservice" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_4" />
+                </OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">
+                  <VisualBasicValue x:TypeArguments="x:String" ExpressionText="CurrentRow(5).ToString()" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_3" />
+                </InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:LogMessage DisplayName="Log extracted member_id" sap:VirtualizedContainerService.HintSize="592,175" sap2010:WorkflowViewState.IdRef="LogMessage_15">
+              <ui:LogMessage.Level>
+                <InArgument x:TypeArguments="ui:LogLevel">
+                  <Literal x:TypeArguments="ui:LogLevel" sap2010:WorkflowViewState.IdRef="Literal`1_3" Value="Info" />
+                </InArgument>
+              </ui:LogMessage.Level>
+              <ui:LogMessage.Message>
+                <InArgument x:TypeArguments="x:Object">
+                  <VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;Extracted Member ID: &quot; &amp; member_id" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_4" />
+                </InArgument>
+              </ui:LogMessage.Message>
+            </ui:LogMessage>
+            <ui:LogMessage DisplayName="Log extracted date_ofservice" sap:VirtualizedContainerService.HintSize="592,175" sap2010:WorkflowViewState.IdRef="LogMessage_16">
+              <ui:LogMessage.Level>
+                <InArgument x:TypeArguments="ui:LogLevel">
+                  <Literal x:TypeArguments="ui:LogLevel" sap2010:WorkflowViewState.IdRef="Literal`1_4" Value="Info" />
+                </InArgument>
+              </ui:LogMessage.Level>
+              <ui:LogMessage.Message>
+                <InArgument x:TypeArguments="x:Object">
+                  <VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;Extracted Date of Service: &quot; &amp; date_ofservice" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_5" />
+                </InArgument>
+              </ui:LogMessage.Message>
+            </ui:LogMessage>
+            <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome ForwardHealth Portal" sap:VirtualizedContainerService.HintSize="592,6473" sap2010:WorkflowViewState.IdRef="NApplicationCard_8" InteractionMode="DebuggerApi" ScopeGuid="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" Version="V2">
+              <uix:NApplicationCard.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="590,6279" sap2010:WorkflowViewState.IdRef="Sequence_56">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NClick DisplayName="Click 'Enrollment'" sap:VirtualizedContainerService.HintSize="556,194" sap2010:WorkflowViewState.IdRef="NClick_17" ScopeIdentifier="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" Version="V5">
+                      <uix:NClick.ActivateBefore>
+                        <InArgument x:TypeArguments="x:Boolean">
+                          <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal`1_13" Value="True" />
+                        </InArgument>
+                      </uix:NClick.ActivateBefore>
+                      <uix:NClick.ClickType>
+                        <InArgument x:TypeArguments="uix:NClickType">
+                          <Literal x:TypeArguments="uix:NClickType" sap2010:WorkflowViewState.IdRef="Literal`1_11" />
+                        </InArgument>
+                      </uix:NClick.ClickType>
+                      <uix:NClick.HealingAgentBehavior>
+                        <InArgument x:TypeArguments="uix:NChildHealingAgentBehavior">
+                          <Literal x:TypeArguments="uix:NChildHealingAgentBehavior" sap2010:WorkflowViewState.IdRef="Literal`1_15" />
+                        </InArgument>
+                      </uix:NClick.HealingAgentBehavior>
+                      <uix:NClick.InteractionMode>
+                        <InArgument x:TypeArguments="uix:NChildInteractionMode">
+                          <Literal x:TypeArguments="uix:NChildInteractionMode" sap2010:WorkflowViewState.IdRef="Literal`1_14" />
+                        </InArgument>
+                      </uix:NClick.InteractionMode>
+                      <uix:NClick.KeyModifiers>
+                        <InArgument x:TypeArguments="uix:NKeyModifiers">
+                          <Literal x:TypeArguments="uix:NKeyModifiers" sap2010:WorkflowViewState.IdRef="Literal`1_10" />
+                        </InArgument>
+                      </uix:NClick.KeyModifiers>
+                      <uix:NClick.MouseButton>
+                        <InArgument x:TypeArguments="uix:NMouseButton">
+                          <Literal x:TypeArguments="uix:NMouseButton" sap2010:WorkflowViewState.IdRef="Literal`1_12" />
+                        </InArgument>
+                      </uix:NClick.MouseButton>
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="forwardhealth.wi.gov/WIPortal/subsystem/eligibility/enrollment.aspx" ContentHash="SppU2CPol0OBLA0VLgMs2w" DesignTimeRectangle="272, 341, 92, 21" ElementType="Text" Guid="0b829292-4627-4c93-a540-0bb50f733835" InformativeScreenshot="c052365a2737ec59bebee02276db0093.jpg" Reference="kR_WOTHvgU-DEAO45HJDzQ/QaWUdrsx6EuK32LSJlzsow" SearchSteps="Selector" Version="V6">
+                          <uix:TargetAnchorable.ElementVisibilityArgument>
+                            <InArgument x:TypeArguments="uix:NElementVisibility">
+                              <Literal x:TypeArguments="uix:NElementVisibility" sap2010:WorkflowViewState.IdRef="Literal`1_53" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.ElementVisibilityArgument>
+                          <uix:TargetAnchorable.FullSelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_56">&lt;webctrl id='SecureMenuTable' tag='TABLE' /&gt;&lt;webctrl aaname='Enrollment' tableRow='1' tag='SPAN' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.FullSelectorArgument>
+                          <uix:TargetAnchorable.ScopeSelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_54">&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.ScopeSelectorArgument>
+                          <uix:TargetAnchorable.WaitForReadyArgument>
+                            <InArgument x:TypeArguments="uix:NWaitForReady">
+                              <Literal x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="Literal`1_55" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.WaitForReadyArgument>
+                        </uix:TargetAnchorable>
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <uix:NTypeInto DisplayName="Type Into 'Member ID'" sap:VirtualizedContainerService.HintSize="556,246" sap2010:WorkflowViewState.IdRef="NTypeInto_16" ScopeIdentifier="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" Version="V5">
+                      <uix:NTypeInto.ActivateBefore>
+                        <InArgument x:TypeArguments="x:Boolean">
+                          <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal`1_16" Value="True" />
+                        </InArgument>
+                      </uix:NTypeInto.ActivateBefore>
+                      <uix:NTypeInto.ClickBeforeMode>
+                        <InArgument x:TypeArguments="uix:NClickMode">
+                          <Literal x:TypeArguments="uix:NClickMode" sap2010:WorkflowViewState.IdRef="Literal`1_17" Value="Single" />
+                        </InArgument>
+                      </uix:NTypeInto.ClickBeforeMode>
+                      <uix:NTypeInto.ClipboardMode>
+                        <InArgument x:TypeArguments="uix:NTypeByClipboardMode">
+                          <Literal x:TypeArguments="uix:NTypeByClipboardMode" sap2010:WorkflowViewState.IdRef="Literal`1_19" />
+                        </InArgument>
+                      </uix:NTypeInto.ClipboardMode>
+                      <uix:NTypeInto.EmptyFieldMode>
+                        <InArgument x:TypeArguments="uix:NEmptyFieldMode">
+                          <Literal x:TypeArguments="uix:NEmptyFieldMode" sap2010:WorkflowViewState.IdRef="Literal`1_18" Value="SingleLine" />
+                        </InArgument>
+                      </uix:NTypeInto.EmptyFieldMode>
+                      <uix:NTypeInto.HealingAgentBehavior>
+                        <InArgument x:TypeArguments="uix:NChildHealingAgentBehavior">
+                          <Literal x:TypeArguments="uix:NChildHealingAgentBehavior" sap2010:WorkflowViewState.IdRef="Literal`1_21" />
+                        </InArgument>
+                      </uix:NTypeInto.HealingAgentBehavior>
+                      <uix:NTypeInto.InteractionMode>
+                        <InArgument x:TypeArguments="uix:NChildInteractionMode">
+                          <Literal x:TypeArguments="uix:NChildInteractionMode" sap2010:WorkflowViewState.IdRef="Literal`1_20" />
+                        </InArgument>
+                      </uix:NTypeInto.InteractionMode>
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="forwardhealth.wi.gov/WIPortal/subsystem/eligibility/enrollment.aspx" ContentHash="aHaf1jOvBE-canua5G4qgw" DesignTimeRectangle="207, 624, 105, 20" ElementType="InputBox" Guid="207eced7-56fd-4148-a5ef-f0f12255daf1" InformativeScreenshot="df677b49e992517acea87e10bce58e7c.jpg" IsResponsive="True" Reference="kR_WOTHvgU-DEAO45HJDzQ/tYqZShzk5kWhDDBS8Kluhw" SearchSteps="FuzzySelector" Version="V6">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target DesignTimeRectangle="129, 623, 73, 16" ElementType="Text" Guid="bae160b5-8896-4955-a59d-702da03e291f" SearchSteps="FuzzySelector">
+                                <uix:Target.FuzzySelectorArgument>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_82">&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' tag='A' class='iC_HelpLinkNoStyle' aaname='Member ID' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Member ID' /&gt;</Literal>
+                                  </InArgument>
+                                </uix:Target.FuzzySelectorArgument>
+                              </uix:Target>
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                          <uix:TargetAnchorable.ElementVisibilityArgument>
+                            <InArgument x:TypeArguments="uix:NElementVisibility">
+                              <Literal x:TypeArguments="uix:NElementVisibility" sap2010:WorkflowViewState.IdRef="Literal`1_57" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.ElementVisibilityArgument>
+                          <uix:TargetAnchorable.FuzzySelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_60">&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='text' tag='INPUT' class=' tbPasteOnly_mb_RecipientId' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.FuzzySelectorArgument>
+                          <uix:TargetAnchorable.ScopeSelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_58">&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.ScopeSelectorArgument>
+                          <uix:TargetAnchorable.WaitForReadyArgument>
+                            <InArgument x:TypeArguments="uix:NWaitForReady">
+                              <Literal x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="Literal`1_59" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.WaitForReadyArgument>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.Text>
+                        <InArgument x:TypeArguments="x:String">
+                          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="member_id" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_6" />
+                        </InArgument>
+                      </uix:NTypeInto.Text>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto DisplayName="Type Into 'From Date of Service*'" sap:VirtualizedContainerService.HintSize="556,246" sap2010:WorkflowViewState.IdRef="NTypeInto_17" ScopeIdentifier="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" Version="V5">
+                      <uix:NTypeInto.ActivateBefore>
+                        <InArgument x:TypeArguments="x:Boolean">
+                          <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal`1_23" Value="True" />
+                        </InArgument>
+                      </uix:NTypeInto.ActivateBefore>
+                      <uix:NTypeInto.ClickBeforeMode>
+                        <InArgument x:TypeArguments="uix:NClickMode">
+                          <Literal x:TypeArguments="uix:NClickMode" sap2010:WorkflowViewState.IdRef="Literal`1_24" Value="Single" />
+                        </InArgument>
+                      </uix:NTypeInto.ClickBeforeMode>
+                      <uix:NTypeInto.ClipboardMode>
+                        <InArgument x:TypeArguments="uix:NTypeByClipboardMode">
+                          <Literal x:TypeArguments="uix:NTypeByClipboardMode" sap2010:WorkflowViewState.IdRef="Literal`1_26" />
+                        </InArgument>
+                      </uix:NTypeInto.ClipboardMode>
+                      <uix:NTypeInto.EmptyFieldMode>
+                        <InArgument x:TypeArguments="uix:NEmptyFieldMode">
+                          <Literal x:TypeArguments="uix:NEmptyFieldMode" sap2010:WorkflowViewState.IdRef="Literal`1_25" Value="SingleLine" />
+                        </InArgument>
+                      </uix:NTypeInto.EmptyFieldMode>
+                      <uix:NTypeInto.HealingAgentBehavior>
+                        <InArgument x:TypeArguments="uix:NChildHealingAgentBehavior">
+                          <Literal x:TypeArguments="uix:NChildHealingAgentBehavior" sap2010:WorkflowViewState.IdRef="Literal`1_28" />
+                        </InArgument>
+                      </uix:NTypeInto.HealingAgentBehavior>
+                      <uix:NTypeInto.InteractionMode>
+                        <InArgument x:TypeArguments="uix:NChildInteractionMode">
+                          <Literal x:TypeArguments="uix:NChildInteractionMode" sap2010:WorkflowViewState.IdRef="Literal`1_27" />
+                        </InArgument>
+                      </uix:NTypeInto.InteractionMode>
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="forwardhealth.wi.gov/WIPortal/subsystem/eligibility/enrollment.aspx" ContentHash="2XEfduDiwkC5JIZl4i1D4Q" DesignTimeRectangle="207, 704, 105, 20" ElementType="InputBox" Guid="624cbf50-5530-4031-9eeb-84346e97e884" InformativeScreenshot="f01fe929853bb9666442a7485a2cfc38.jpg" IsResponsive="True" Reference="kR_WOTHvgU-DEAO45HJDzQ/yKIBE-2UD0WpsSWvVNBxOw" SearchSteps="FuzzySelector" Version="V6">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target DesignTimeRectangle="55, 703, 147, 16" ElementType="Text" Guid="c602bfcf-1753-4ab4-a89c-b1cc446d9d8e" SearchSteps="FuzzySelector">
+                                <uix:Target.FuzzySelectorArgument>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_83">&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' tag='A' class='iC_HelpLinkNoStyle' aaname='From Date of Service*' matching:class='fuzzy' fuzzylevel:class='0.0' fuzzylevel:aaname='0.0' check:innerText='From Date of Service*' /&gt;</Literal>
+                                  </InArgument>
+                                </uix:Target.FuzzySelectorArgument>
+                              </uix:Target>
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                          <uix:TargetAnchorable.ElementVisibilityArgument>
+                            <InArgument x:TypeArguments="uix:NElementVisibility">
+                              <Literal x:TypeArguments="uix:NElementVisibility" sap2010:WorkflowViewState.IdRef="Literal`1_61" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.ElementVisibilityArgument>
+                          <uix:TargetAnchorable.FuzzySelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_64">&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='text' tag='INPUT' class=' tbPasteOnly_mb_FromDOS' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.FuzzySelectorArgument>
+                          <uix:TargetAnchorable.ScopeSelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_62">&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.ScopeSelectorArgument>
+                          <uix:TargetAnchorable.WaitForReadyArgument>
+                            <InArgument x:TypeArguments="uix:NWaitForReady">
+                              <Literal x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="Literal`1_63" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.WaitForReadyArgument>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.Text>
+                        <InArgument x:TypeArguments="x:String">
+                          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_22">01/01/2026</Literal>
+                        </InArgument>
+                      </uix:NTypeInto.Text>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto DisplayName="Type Into 'To Date of Service*'" sap:VirtualizedContainerService.HintSize="556,246" sap2010:WorkflowViewState.IdRef="NTypeInto_18" ScopeIdentifier="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" Version="V5">
+                      <uix:NTypeInto.ActivateBefore>
+                        <InArgument x:TypeArguments="x:Boolean">
+                          <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal`1_29" Value="True" />
+                        </InArgument>
+                      </uix:NTypeInto.ActivateBefore>
+                      <uix:NTypeInto.ClickBeforeMode>
+                        <InArgument x:TypeArguments="uix:NClickMode">
+                          <Literal x:TypeArguments="uix:NClickMode" sap2010:WorkflowViewState.IdRef="Literal`1_30" Value="Single" />
+                        </InArgument>
+                      </uix:NTypeInto.ClickBeforeMode>
+                      <uix:NTypeInto.ClipboardMode>
+                        <InArgument x:TypeArguments="uix:NTypeByClipboardMode">
+                          <Literal x:TypeArguments="uix:NTypeByClipboardMode" sap2010:WorkflowViewState.IdRef="Literal`1_32" />
+                        </InArgument>
+                      </uix:NTypeInto.ClipboardMode>
+                      <uix:NTypeInto.EmptyFieldMode>
+                        <InArgument x:TypeArguments="uix:NEmptyFieldMode">
+                          <Literal x:TypeArguments="uix:NEmptyFieldMode" sap2010:WorkflowViewState.IdRef="Literal`1_31" Value="SingleLine" />
+                        </InArgument>
+                      </uix:NTypeInto.EmptyFieldMode>
+                      <uix:NTypeInto.HealingAgentBehavior>
+                        <InArgument x:TypeArguments="uix:NChildHealingAgentBehavior">
+                          <Literal x:TypeArguments="uix:NChildHealingAgentBehavior" sap2010:WorkflowViewState.IdRef="Literal`1_34" />
+                        </InArgument>
+                      </uix:NTypeInto.HealingAgentBehavior>
+                      <uix:NTypeInto.InteractionMode>
+                        <InArgument x:TypeArguments="uix:NChildInteractionMode">
+                          <Literal x:TypeArguments="uix:NChildInteractionMode" sap2010:WorkflowViewState.IdRef="Literal`1_33" />
+                        </InArgument>
+                      </uix:NTypeInto.InteractionMode>
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="forwardhealth.wi.gov/WIPortal/subsystem/eligibility/enrollment.aspx" ContentHash="xstvft28zEO5hoqGjecPyA" DesignTimeRectangle="539, 704, 105, 20" ElementType="InputBox" Guid="367e3cc2-a1e5-402b-8ab6-f076c246fd13" InformativeScreenshot="ff4643371ea4cb2ff8708edc149387d1.jpg" IsResponsive="True" Reference="kR_WOTHvgU-DEAO45HJDzQ/aqMv6FuNEEKoxr8Lrgipug" SearchSteps="FuzzySelector" Version="V6">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target DesignTimeRectangle="402, 703, 128, 16" ElementType="Text" Guid="53880c19-ad23-47b8-b133-796ccdf9cd46" SearchSteps="FuzzySelector">
+                                <uix:Target.FuzzySelectorArgument>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_84">&lt;webctrl tag='TABLE' /&gt;&lt;webctrl aaname='To Date of Service*' type='' tag='A' class='iC_HelpLinkNoStyle' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='To Date of Service*' /&gt;</Literal>
+                                  </InArgument>
+                                </uix:Target.FuzzySelectorArgument>
+                              </uix:Target>
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                          <uix:TargetAnchorable.ElementVisibilityArgument>
+                            <InArgument x:TypeArguments="uix:NElementVisibility">
+                              <Literal x:TypeArguments="uix:NElementVisibility" sap2010:WorkflowViewState.IdRef="Literal`1_65" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.ElementVisibilityArgument>
+                          <uix:TargetAnchorable.FuzzySelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_68">&lt;webctrl tag='TABLE' /&gt;&lt;webctrl name='ctl00$MainContent$GenericPageCtrl1$ctl02$CriteriaPanel$ctl00$ctl05$ToDOS$mb_ToDOS' type='text' tag='INPUT' class=' tbPasteOnly_mb_ToDOS' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.FuzzySelectorArgument>
+                          <uix:TargetAnchorable.ScopeSelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_66">&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.ScopeSelectorArgument>
+                          <uix:TargetAnchorable.WaitForReadyArgument>
+                            <InArgument x:TypeArguments="uix:NWaitForReady">
+                              <Literal x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="Literal`1_67" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.WaitForReadyArgument>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                      <uix:NTypeInto.Text>
+                        <InArgument x:TypeArguments="x:String">
+                          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="date_ofservice" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_7" />
+                        </InArgument>
+                      </uix:NTypeInto.Text>
+                      <uix:NTypeInto.VerifyOptions>
+                        <uix:VerifyExecutionTypeIntoOptions Mode="Appears">
+                          <uix:VerifyExecutionTypeIntoOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                        </uix:VerifyExecutionTypeIntoOptions>
+                      </uix:NTypeInto.VerifyOptions>
+                    </uix:NTypeInto>
+                    <uix:NClick DisplayName="Click 'Enrollment Verification'" sap:VirtualizedContainerService.HintSize="556,194" sap2010:WorkflowViewState.IdRef="NClick_18" ScopeIdentifier="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" Version="V5">
+                      <uix:NClick.ActivateBefore>
+                        <InArgument x:TypeArguments="x:Boolean">
+                          <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal`1_38" Value="True" />
+                        </InArgument>
+                      </uix:NClick.ActivateBefore>
+                      <uix:NClick.ClickType>
+                        <InArgument x:TypeArguments="uix:NClickType">
+                          <Literal x:TypeArguments="uix:NClickType" sap2010:WorkflowViewState.IdRef="Literal`1_36" />
+                        </InArgument>
+                      </uix:NClick.ClickType>
+                      <uix:NClick.HealingAgentBehavior>
+                        <InArgument x:TypeArguments="uix:NChildHealingAgentBehavior">
+                          <Literal x:TypeArguments="uix:NChildHealingAgentBehavior" sap2010:WorkflowViewState.IdRef="Literal`1_40" />
+                        </InArgument>
+                      </uix:NClick.HealingAgentBehavior>
+                      <uix:NClick.InteractionMode>
+                        <InArgument x:TypeArguments="uix:NChildInteractionMode">
+                          <Literal x:TypeArguments="uix:NChildInteractionMode" sap2010:WorkflowViewState.IdRef="Literal`1_39" />
+                        </InArgument>
+                      </uix:NClick.InteractionMode>
+                      <uix:NClick.KeyModifiers>
+                        <InArgument x:TypeArguments="uix:NKeyModifiers">
+                          <Literal x:TypeArguments="uix:NKeyModifiers" sap2010:WorkflowViewState.IdRef="Literal`1_35" />
+                        </InArgument>
+                      </uix:NClick.KeyModifiers>
+                      <uix:NClick.MouseButton>
+                        <InArgument x:TypeArguments="uix:NMouseButton">
+                          <Literal x:TypeArguments="uix:NMouseButton" sap2010:WorkflowViewState.IdRef="Literal`1_37" />
+                        </InArgument>
+                      </uix:NClick.MouseButton>
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="forwardhealth.wi.gov/WIPortal/subsystem/eligibility/enrollment.aspx" CVScreenId="adb2bddd-5457-4b26-8ef7-0c626bf169e2" ContentHash="nRyeDnEXfUepCJU0eLht1g" CvElementArea="1686, 736, 104, 31" CvTextArea="1714, 745, 47, 14" CvType="Button" DesignTimeRectangle="1686, 737, 104, 31" Guid="317adcee-cbc2-4bdb-9fdd-9aec3318a550" InformativeScreenshot="19e78d9eca7c89b70ad2d134794fa058.jpg" Reference="kR_WOTHvgU-DEAO45HJDzQ/dYspU7fkgkW24GOeAPRHIg" SearchSteps="CV" Version="V6">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target DesignTimeRectangle="41, 391, 169, 16" ElementType="Text" Guid="780f2ba6-655b-411a-9691-ef67b8b7d647" SearchSteps="FuzzySelector">
+                                <uix:Target.FuzzySelectorArgument>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_85">&lt;webctrl tag='TABLE' /&gt;&lt;webctrl aaname='Enrollment Verification' type='' tag='SPAN' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Enrollment Verification' /&gt;</Literal>
+                                  </InArgument>
+                                </uix:Target.FuzzySelectorArgument>
+                              </uix:Target>
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                          <uix:TargetAnchorable.CvTextArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_72">Search</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.CvTextArgument>
+                          <uix:TargetAnchorable.ElementVisibilityArgument>
+                            <InArgument x:TypeArguments="uix:NElementVisibility">
+                              <Literal x:TypeArguments="uix:NElementVisibility" sap2010:WorkflowViewState.IdRef="Literal`1_69" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.ElementVisibilityArgument>
+                          <uix:TargetAnchorable.ScopeSelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_70">&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.ScopeSelectorArgument>
+                          <uix:TargetAnchorable.WaitForReadyArgument>
+                            <InArgument x:TypeArguments="uix:NWaitForReady">
+                              <Literal x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="Literal`1_71" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.WaitForReadyArgument>
+                        </uix:TargetAnchorable>
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <Delay DisplayName="Delay" sap:VirtualizedContainerService.HintSize="556,123" sap2010:WorkflowViewState.IdRef="Delay_3">
+                      <InArgument x:TypeArguments="x:TimeSpan">
+                        <Literal x:TypeArguments="x:TimeSpan" sap2010:WorkflowViewState.IdRef="Literal`1_41" Value="00:00:03" />
+                      </InArgument>
+                    </Delay>
+                    <uix:NMouseScroll KeyModifiers="{x:Null}" DisplayName="Mouse Scroll 'Benefit Plan(3)'" sap:VirtualizedContainerService.HintSize="556,387" sap2010:WorkflowViewState.IdRef="NMouseScroll_9" ScopeIdentifier="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" Version="V5">
+                      <uix:NMouseScroll.Direction>
+                        <InArgument x:TypeArguments="uix:NScrollDirection">
+                          <Literal x:TypeArguments="uix:NScrollDirection" sap2010:WorkflowViewState.IdRef="Literal`1_42" Value="Down" />
+                        </InArgument>
+                      </uix:NMouseScroll.Direction>
+                      <uix:NMouseScroll.HealingAgentBehavior>
+                        <InArgument x:TypeArguments="uix:NChildHealingAgentBehavior">
+                          <Literal x:TypeArguments="uix:NChildHealingAgentBehavior" sap2010:WorkflowViewState.IdRef="Literal`1_45" />
+                        </InArgument>
+                      </uix:NMouseScroll.HealingAgentBehavior>
+                      <uix:NMouseScroll.InteractionMode>
+                        <InArgument x:TypeArguments="uix:NChildInteractionMode">
+                          <Literal x:TypeArguments="uix:NChildInteractionMode" sap2010:WorkflowViewState.IdRef="Literal`1_44" Value="HardwareEvents" />
+                        </InArgument>
+                      </uix:NMouseScroll.InteractionMode>
+                      <uix:NMouseScroll.MovementUnits>
+                        <InArgument x:TypeArguments="x:Int32">
+                          <Literal x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="Literal`1_43" Value="10" />
+                        </InArgument>
+                      </uix:NMouseScroll.MovementUnits>
+                      <uix:NMouseScroll.SearchedElement>
+                        <uix:SearchedElement>
+                          <uix:SearchedElement.Target>
+                            <uix:TargetAnchorable BrowserURL="forwardhealth.wi.gov/WIPortal/subsystem/eligibility/enrollment.aspx" ContentHash="BcFKN3geD0mp2JwtVhcv-g" DesignTimeRectangle="59, 490, 1680, 23" Guid="97bb6908-132c-4acc-89b7-6e45c6931df3" InformativeScreenshot="3e9500f85ede9e2740d99a2062d4f98f.jpg" Reference="kR_WOTHvgU-DEAO45HJDzQ/apo3GwiGD0uEjRdEaVHT1g" SearchSteps="Selector" Version="V6">
+                              <uix:TargetAnchorable.ElementVisibilityArgument>
+                                <InArgument x:TypeArguments="uix:NElementVisibility">
+                                  <Literal x:TypeArguments="uix:NElementVisibility" sap2010:WorkflowViewState.IdRef="Literal`1_86" Value="Interactive" />
+                                </InArgument>
+                              </uix:TargetAnchorable.ElementVisibilityArgument>
+                              <uix:TargetAnchorable.FullSelectorArgument>
+                                <InArgument x:TypeArguments="x:String">
+                                  <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_89" xml:space="preserve">&lt;webctrl aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;' tableRow='4' tag='TABLE' /&gt;&lt;webctrl class='iC_GroupBoxHeaderMiddle' tableRow='1' tag='TD' /&gt;</Literal>
+                                </InArgument>
+                              </uix:TargetAnchorable.FullSelectorArgument>
+                              <uix:TargetAnchorable.ScopeSelectorArgument>
+                                <InArgument x:TypeArguments="x:String">
+                                  <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_87">&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;</Literal>
+                                </InArgument>
+                              </uix:TargetAnchorable.ScopeSelectorArgument>
+                              <uix:TargetAnchorable.WaitForReadyArgument>
+                                <InArgument x:TypeArguments="uix:NWaitForReady">
+                                  <Literal x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="Literal`1_88" Value="Interactive" />
+                                </InArgument>
+                              </uix:TargetAnchorable.WaitForReadyArgument>
+                            </uix:TargetAnchorable>
+                          </uix:SearchedElement.Target>
+                          <uix:SearchedElement.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:SearchedElement.Timeout>
+                        </uix:SearchedElement>
+                      </uix:NMouseScroll.SearchedElement>
+                      <uix:NMouseScroll.Target>
+                        <uix:TargetAnchorable BrowserURL="forwardhealth.wi.gov/WIPortal/subsystem/eligibility/enrollment.aspx" ContentHash="Zq4gTTIFmECbR83t50aKTA" DesignTimeRectangle="59, 490, 1680, 23" Guid="9ac92535-692d-4bf8-bb2d-50b07c1ba4ae" InformativeScreenshot="3e9500f85ede9e2740d99a2062d4f98f.jpg" Reference="kR_WOTHvgU-DEAO45HJDzQ/UN-FLyIEiUmHsFrG_hHL-Q" SearchSteps="Selector" Version="V6">
+                          <uix:TargetAnchorable.ElementVisibilityArgument>
+                            <InArgument x:TypeArguments="uix:NElementVisibility">
+                              <Literal x:TypeArguments="uix:NElementVisibility" sap2010:WorkflowViewState.IdRef="Literal`1_73" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.ElementVisibilityArgument>
+                          <uix:TargetAnchorable.FullSelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_76" xml:space="preserve">&lt;webctrl aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;' tableRow='4' tag='TABLE' /&gt;&lt;webctrl class='iC_GroupBoxHeaderMiddle' tableRow='1' tag='TD' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.FullSelectorArgument>
+                          <uix:TargetAnchorable.ScopeSelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_74">&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.ScopeSelectorArgument>
+                          <uix:TargetAnchorable.WaitForReadyArgument>
+                            <InArgument x:TypeArguments="uix:NWaitForReady">
+                              <Literal x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="Literal`1_75" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.WaitForReadyArgument>
+                        </uix:TargetAnchorable>
+                      </uix:NMouseScroll.Target>
+                    </uix:NMouseScroll>
+                    <ui:GetFullText IgnoreHidden="{x:Null}" DisplayName="Get Full Text 'TD'" sap:VirtualizedContainerService.HintSize="556,139" sap2010:WorkflowViewState.IdRef="GetFullText_3">
+                      <ui:GetFullText.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="24c6d578-2275-4487-a488-c376fb228cbd" InformativeScreenshot="bd26d438e36ea4dab3339bc222d2f0a7">
+                          <ui:Target.Selector>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_77" xml:space="preserve">&lt;webctrl aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;' tableRow='4' tag='TABLE' /&gt;&lt;webctrl css-selector='body&amp;gt;form&amp;gt;div&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td&amp;gt;div&amp;gt;div&amp;gt;table&amp;gt;tbody&amp;gt;tr&amp;gt;td' tableCol='2' tableRow='2' tag='TD' /&gt;</Literal>
+                            </InArgument>
+                          </ui:Target.Selector>
+                          <ui:Target.TimeoutMS>
+                            <InArgument x:TypeArguments="x:Int32" />
+                          </ui:Target.TimeoutMS>
+                          <ui:Target.WaitForReady>
+                            <InArgument x:TypeArguments="ui:WaitForReady" />
+                          </ui:Target.WaitForReady>
+                        </ui:Target>
+                      </ui:GetFullText.Target>
+                      <ui:GetFullText.Text>
+                        <OutArgument x:TypeArguments="x:String">[full_text]</OutArgument>
+                      </ui:GetFullText.Text>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:GetFullText>
+                    <If DisplayName="If" sap:VirtualizedContainerService.HintSize="556,4259" sap2010:WorkflowViewState.IdRef="If_8">
+                      <If.Condition>
+                        <InArgument x:TypeArguments="x:Boolean">
+                          <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="Inactive = True" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_9" />
+                        </InArgument>
+                      </If.Condition>
+                      <If.Then>
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="554,364" sap2010:WorkflowViewState.IdRef="Sequence_45">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:ExcelApplicationScope SensitivityLabel="{x:Null}" DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="520,304" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_5" SensitivityOperation="None">
+                            <ui:ExcelApplicationScope.Body>
+                              <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_42">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ui:ExcelWriteCell DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_5">
+                                    <ui:ExcelWriteCell.Cell>
+                                      <InArgument x:TypeArguments="x:String">
+                                        <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_92">A1</Literal>
+                                      </InArgument>
+                                    </ui:ExcelWriteCell.Cell>
+                                    <ui:ExcelWriteCell.SheetName>
+                                      <InArgument x:TypeArguments="x:String">
+                                        <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_94">Sheet1</Literal>
+                                      </InArgument>
+                                    </ui:ExcelWriteCell.SheetName>
+                                    <ui:ExcelWriteCell.Text>
+                                      <InArgument x:TypeArguments="x:String">
+                                        <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_93">Inactive</Literal>
+                                      </InArgument>
+                                    </ui:ExcelWriteCell.Text>
+                                  </ui:ExcelWriteCell>
+                                </Sequence>
+                              </ActivityAction>
+                            </ui:ExcelApplicationScope.Body>
+                            <ui:ExcelApplicationScope.InstanceCachePeriod>
+                              <InArgument x:TypeArguments="x:Int32">
+                                <Literal x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="Literal`1_91" Value="3000" />
+                              </InArgument>
+                            </ui:ExcelApplicationScope.InstanceCachePeriod>
+                            <ui:ExcelApplicationScope.WorkbookPath>
+                              <InArgument x:TypeArguments="x:String">
+                                <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_90">C:\Users\tsp-6\OneDrive\Desktop\Forward Health\Book1.xlsx</Literal>
+                              </InArgument>
+                            </ui:ExcelApplicationScope.WorkbookPath>
+                          </ui:ExcelApplicationScope>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="554,3756" sap2010:WorkflowViewState.IdRef="Sequence_55">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="520,175" sap2010:WorkflowViewState.IdRef="Assign_29">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">
+                                <VisualBasicReference x:TypeArguments="x:String" ExpressionText="enddate" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_6" />
+                              </OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">
+                                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="RegularExpressions.Regex.Match(full_text, &quot;\d{2}/\d{2}/\d{4}(?=\s*$)&quot;).Value" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_10" />
+                              </InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <If DisplayName="Check if enddate is before date_ofservice for B14 logic" sap:VirtualizedContainerService.HintSize="520,3521" sap2010:WorkflowViewState.IdRef="If_7">
+                            <If.Condition>
+                              <InArgument x:TypeArguments="x:Boolean">
+                                <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="Date.Parse(enddate) &lt; Date.Parse(date_ofservice)" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_11" />
+                              </InArgument>
+                            </If.Condition>
+                            <If.Then>
+                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="518,364" sap2010:WorkflowViewState.IdRef="Sequence_49">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:ExcelApplicationScope SensitivityLabel="{x:Null}" DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="484,304" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_6" SensitivityOperation="None">
+                                  <ui:ExcelApplicationScope.Body>
+                                    <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_46">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <ui:ExcelWriteCell DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_6">
+                                          <ui:ExcelWriteCell.Cell>
+                                            <InArgument x:TypeArguments="x:String">
+                                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_130">A1</Literal>
+                                            </InArgument>
+                                          </ui:ExcelWriteCell.Cell>
+                                          <ui:ExcelWriteCell.SheetName>
+                                            <InArgument x:TypeArguments="x:String">
+                                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_132">Sheet1</Literal>
+                                            </InArgument>
+                                          </ui:ExcelWriteCell.SheetName>
+                                          <ui:ExcelWriteCell.Text>
+                                            <InArgument x:TypeArguments="x:String">
+                                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_131">Inactive</Literal>
+                                            </InArgument>
+                                          </ui:ExcelWriteCell.Text>
+                                        </ui:ExcelWriteCell>
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </ui:ExcelApplicationScope.Body>
+                                  <ui:ExcelApplicationScope.InstanceCachePeriod>
+                                    <InArgument x:TypeArguments="x:Int32">
+                                      <Literal x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="Literal`1_96" Value="3000" />
+                                    </InArgument>
+                                  </ui:ExcelApplicationScope.InstanceCachePeriod>
+                                  <ui:ExcelApplicationScope.WorkbookPath>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_95">C:\Users\tsp-6\Downloads\Book1.xlsx</Literal>
+                                    </InArgument>
+                                  </ui:ExcelApplicationScope.WorkbookPath>
+                                </ui:ExcelApplicationScope>
+                              </Sequence>
+                            </If.Then>
+                            <If.Else>
+                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="518,3027" sap2010:WorkflowViewState.IdRef="Sequence_52">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NGetText DisplayName="Get Text 'Benefit Plan'" sap:VirtualizedContainerService.HintSize="484,143" sap2010:WorkflowViewState.IdRef="NGetText_10" ScopeIdentifier="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" TextString="[effectiveD]" Version="V5">
+                                  <uix:NGetText.HealingAgentBehavior>
+                                    <InArgument x:TypeArguments="uix:NChildHealingAgentBehavior">
+                                      <Literal x:TypeArguments="uix:NChildHealingAgentBehavior" sap2010:WorkflowViewState.IdRef="Literal`1_97" />
+                                    </InArgument>
+                                  </uix:NGetText.HealingAgentBehavior>
+                                  <uix:NGetText.Target>
+                                    <uix:TargetAnchorable BrowserURL="forwardhealth.wi.gov/WIPortal/Subsystem/eligibility/enrollment.aspx" ContentHash="PJ9fnuTkJ0et7lSOZCxLZg" DesignTimeRectangle="388, 846, 103, 20" ElementType="Text" Guid="03b3e542-8e61-4346-a7fc-1aed1607650b" InformativeScreenshot="f122b92183ea37ba0a62ad835d478a9a.jpg" Reference="kR_WOTHvgU-DEAO45HJDzQ/k5hFL4O4rEu-vILwEwKsAw" SearchSteps="Selector" Version="V6">
+                                      <uix:TargetAnchorable.ElementVisibilityArgument>
+                                        <InArgument x:TypeArguments="uix:NElementVisibility">
+                                          <Literal x:TypeArguments="uix:NElementVisibility" sap2010:WorkflowViewState.IdRef="Literal`1_121" Value="Interactive" />
+                                        </InArgument>
+                                      </uix:TargetAnchorable.ElementVisibilityArgument>
+                                      <uix:TargetAnchorable.FullSelectorArgument>
+                                        <InArgument x:TypeArguments="x:String">
+                                          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_124">&lt;webctrl class='iC_DataList' tableRow='2' tag='TABLE' /&gt;&lt;webctrl tableCol='5' tableRow='2' tag='TD' /&gt;</Literal>
+                                        </InArgument>
+                                      </uix:TargetAnchorable.FullSelectorArgument>
+                                      <uix:TargetAnchorable.ScopeSelectorArgument>
+                                        <InArgument x:TypeArguments="x:String">
+                                          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_122">&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;</Literal>
+                                        </InArgument>
+                                      </uix:TargetAnchorable.ScopeSelectorArgument>
+                                      <uix:TargetAnchorable.WaitForReadyArgument>
+                                        <InArgument x:TypeArguments="uix:NWaitForReady">
+                                          <Literal x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="Literal`1_123" Value="Interactive" />
+                                        </InArgument>
+                                      </uix:TargetAnchorable.WaitForReadyArgument>
+                                    </uix:TargetAnchorable>
+                                  </uix:NGetText.Target>
+                                </uix:NGetText>
+                                <uix:NGetText DisplayName="Get Text 'BC+ Standard Plan (No C…'" sap:VirtualizedContainerService.HintSize="484,143" sap2010:WorkflowViewState.IdRef="NGetText_11" ScopeIdentifier="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" TextString="[GROUP]" Version="V5">
+                                  <uix:NGetText.HealingAgentBehavior>
+                                    <InArgument x:TypeArguments="uix:NChildHealingAgentBehavior">
+                                      <Literal x:TypeArguments="uix:NChildHealingAgentBehavior" sap2010:WorkflowViewState.IdRef="Literal`1_98" />
+                                    </InArgument>
+                                  </uix:NGetText.HealingAgentBehavior>
+                                  <uix:NGetText.Target>
+                                    <uix:TargetAnchorable BrowserURL="forwardhealth.wi.gov/WIPortal/Subsystem/eligibility/enrollment.aspx" ContentHash="f8aZyXXEOUOekRneqL1w8A" DesignTimeRectangle="172, 646, 216, 20" ElementType="Text" Guid="60709b99-6737-4e77-a91c-0df0a1be2aaf" ImageBase64="" InformativeScreenshot="9464a2c4bb39e79a3a00b277a545d5e2.jpg" Reference="kR_WOTHvgU-DEAO45HJDzQ/-VLZ3Ld6zka8aAl5xRGVCA" SearchSteps="Selector" Version="V6">
+                                      <uix:TargetAnchorable.ElementVisibilityArgument>
+                                        <InArgument x:TypeArguments="uix:NElementVisibility">
+                                          <Literal x:TypeArguments="uix:NElementVisibility" sap2010:WorkflowViewState.IdRef="Literal`1_125" Value="Interactive" />
+                                        </InArgument>
+                                      </uix:TargetAnchorable.ElementVisibilityArgument>
+                                      <uix:TargetAnchorable.FullSelectorArgument>
+                                        <InArgument x:TypeArguments="x:String">
+                                          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_128">&lt;webctrl class='iC_DataList' tableRow='2' tag='TABLE' /&gt;&lt;webctrl tableCol='4' tableRow='2' tag='TD' /&gt;</Literal>
+                                        </InArgument>
+                                      </uix:TargetAnchorable.FullSelectorArgument>
+                                      <uix:TargetAnchorable.FuzzySelectorArgument>
+                                        <InArgument x:TypeArguments="x:String">
+                                          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_129">&lt;webctrl class='iC_DataList' tag='TABLE' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;&lt;webctrl type='' class='' tag='TD' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;</Literal>
+                                        </InArgument>
+                                      </uix:TargetAnchorable.FuzzySelectorArgument>
+                                      <uix:TargetAnchorable.ScopeSelectorArgument>
+                                        <InArgument x:TypeArguments="x:String">
+                                          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_126">&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;</Literal>
+                                        </InArgument>
+                                      </uix:TargetAnchorable.ScopeSelectorArgument>
+                                      <uix:TargetAnchorable.WaitForReadyArgument>
+                                        <InArgument x:TypeArguments="uix:NWaitForReady">
+                                          <Literal x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="Literal`1_127" Value="Interactive" />
+                                        </InArgument>
+                                      </uix:TargetAnchorable.WaitForReadyArgument>
+                                    </uix:TargetAnchorable>
+                                  </uix:NGetText.Target>
+                                </uix:NGetText>
+                                <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="484,175" sap2010:WorkflowViewState.IdRef="Assign_34">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[GROUP]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[GROUP.ToUpper()]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Extract patient date of birth from DataTable row and assign to variable" sap:VirtualizedContainerService.HintSize="484,175" sap2010:WorkflowViewState.IdRef="Assign_30">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">
+                                      <VisualBasicReference x:TypeArguments="x:String" ExpressionText="patientDOB" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_7" />
+                                    </OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[CurrentRow(2).ToString()]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Extract patient name from DataTable row, clean and assign to variable" sap:VirtualizedContainerService.HintSize="484,175" sap2010:WorkflowViewState.IdRef="Assign_31">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">
+                                      <VisualBasicReference x:TypeArguments="x:String" ExpressionText="patientName" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_8" />
+                                    </OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[CurrentRow(0).ToString().Replace(",", "")]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Build combined name and DOB string" sap:VirtualizedContainerService.HintSize="484,175" sap2010:WorkflowViewState.IdRef="Assign_32">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">
+                                      <VisualBasicReference x:TypeArguments="x:String" ExpressionText="nameDOBCombined" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_9" />
+                                    </OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="patientName &amp; &quot; &quot; &amp; patientDOB" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_14" />
+                                    </InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Build output file path" sap:VirtualizedContainerService.HintSize="484,175" sap2010:WorkflowViewState.IdRef="Assign_33">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">
+                                      <VisualBasicReference x:TypeArguments="x:String" ExpressionText="outputFilePath" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_10" />
+                                    </OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;C:\Users\tsp-6\OneDrive\Desktop\Forward Health\&quot; &amp; patientName &amp; &quot;_Forward.xlsx&quot;" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_15" />
+                                    </InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" DisplayName="Copy template file to output path" sap:VirtualizedContainerService.HintSize="484,224" sap2010:WorkflowViewState.IdRef="CopyFile_3" Overwrite="True">
+                                  <ui:CopyFile.Destination>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="outputFilePath" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_16" />
+                                    </InArgument>
+                                  </ui:CopyFile.Destination>
+                                  <ui:CopyFile.Path>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_99">C:\Users\tsp-6\Downloads\FORWARD TEMPLATE.xlsx</Literal>
+                                    </InArgument>
+                                  </ui:CopyFile.Path>
+                                </ui:CopyFile>
+                                <ui:WriteCell DisplayName="Write date_ofservice to cell B3" sap:VirtualizedContainerService.HintSize="484,279" sap2010:WorkflowViewState.IdRef="WriteCell_22">
+                                  <ui:WriteCell.Cell>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_100">B3</Literal>
+                                    </InArgument>
+                                  </ui:WriteCell.Cell>
+                                  <ui:WriteCell.SheetName>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_101">Sheet1</Literal>
+                                    </InArgument>
+                                  </ui:WriteCell.SheetName>
+                                  <ui:WriteCell.Text>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="date_ofservice" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_17" />
+                                    </InArgument>
+                                  </ui:WriteCell.Text>
+                                  <ui:WriteCell.WorkbookPath>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="outputFilePath" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_18" />
+                                    </InArgument>
+                                  </ui:WriteCell.WorkbookPath>
+                                </ui:WriteCell>
+                                <ui:WriteCell DisplayName="Write date_ofservice to cell B3" sap:VirtualizedContainerService.HintSize="484,279" sap2010:WorkflowViewState.IdRef="WriteCell_23" WorkbookPath="[outputFilePath]">
+                                  <ui:WriteCell.Cell>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_102">B13</Literal>
+                                    </InArgument>
+                                  </ui:WriteCell.Cell>
+                                  <ui:WriteCell.SheetName>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_104">Sheet1</Literal>
+                                    </InArgument>
+                                  </ui:WriteCell.SheetName>
+                                  <ui:WriteCell.Text>
+                                    <InArgument x:TypeArguments="x:String">
+                                      <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_103">NO GROUP NUMBER</Literal>
+                                    </InArgument>
+                                  </ui:WriteCell.Text>
+                                </ui:WriteCell>
+                                <ui:ExcelApplicationScope SensitivityLabel="{x:Null}" DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="484,1024" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_7" InstanceCachePeriod="3000" SensitivityOperation="None" WorkbookPath="[outputFilePath]">
+                                  <ui:ExcelApplicationScope.Body>
+                                    <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,891" sap2010:WorkflowViewState.IdRef="Sequence_59">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <ui:ExcelWriteCell Cell="B4" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_7" SheetName="Sheet1" Text="[nameDOBCombined]" />
+                                        <ui:ExcelWriteCell Cell="B5" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_9" SheetName="Sheet1" Text="[nameDOBCombined]" />
+                                        <ui:ExcelWriteCell Cell="B6" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_8" SheetName="Sheet1" Text="SELF" />
+                                        <ui:ExcelWriteCell Cell="B7" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_10" SheetName="Sheet1" Text="[member_id]" />
+                                        <ui:ExcelWriteCell Cell="B11" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_11" SheetName="Sheet1" Text="[effectiveD]" />
+                                        <ui:ExcelWriteCell Cell="B12" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_12" SheetName="Sheet1" Text="[GROUP]" />
+                                        <ui:ExcelWriteCell Cell="B14" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_13" SheetName="Sheet1" Text="ACTIVE" />
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </ui:ExcelApplicationScope.Body>
+                                </ui:ExcelApplicationScope>
+                              </Sequence>
+                            </If.Else>
+                          </If>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                    <uix:NClick DisplayName="Click 'Home'" sap:VirtualizedContainerService.HintSize="556,185" sap2010:WorkflowViewState.IdRef="NClick_19" ScopeIdentifier="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" Version="V5">
+                      <uix:NClick.ActivateBefore>
+                        <InArgument x:TypeArguments="x:Boolean">
+                          <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal`1_49" Value="True" />
+                        </InArgument>
+                      </uix:NClick.ActivateBefore>
+                      <uix:NClick.ClickType>
+                        <InArgument x:TypeArguments="uix:NClickType">
+                          <Literal x:TypeArguments="uix:NClickType" sap2010:WorkflowViewState.IdRef="Literal`1_47" />
+                        </InArgument>
+                      </uix:NClick.ClickType>
+                      <uix:NClick.DelayAfter>
+                        <InArgument x:TypeArguments="x:Double">
+                          <Literal x:TypeArguments="x:Double" sap2010:WorkflowViewState.IdRef="Literal`1_51" Value="2" />
+                        </InArgument>
+                      </uix:NClick.DelayAfter>
+                      <uix:NClick.HealingAgentBehavior>
+                        <InArgument x:TypeArguments="uix:NChildHealingAgentBehavior">
+                          <Literal x:TypeArguments="uix:NChildHealingAgentBehavior" sap2010:WorkflowViewState.IdRef="Literal`1_52" />
+                        </InArgument>
+                      </uix:NClick.HealingAgentBehavior>
+                      <uix:NClick.InteractionMode>
+                        <InArgument x:TypeArguments="uix:NChildInteractionMode">
+                          <Literal x:TypeArguments="uix:NChildInteractionMode" sap2010:WorkflowViewState.IdRef="Literal`1_50" />
+                        </InArgument>
+                      </uix:NClick.InteractionMode>
+                      <uix:NClick.KeyModifiers>
+                        <InArgument x:TypeArguments="uix:NKeyModifiers">
+                          <Literal x:TypeArguments="uix:NKeyModifiers" sap2010:WorkflowViewState.IdRef="Literal`1_46" />
+                        </InArgument>
+                      </uix:NClick.KeyModifiers>
+                      <uix:NClick.MouseButton>
+                        <InArgument x:TypeArguments="uix:NMouseButton">
+                          <Literal x:TypeArguments="uix:NMouseButton" sap2010:WorkflowViewState.IdRef="Literal`1_48" />
+                        </InArgument>
+                      </uix:NClick.MouseButton>
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="forwardhealth.wi.gov/WIPortal/subsystem/eligibility/enrollment.aspx" ContentHash="bt7vcSPxFESuITdj0UcHLw" DesignTimeRectangle="30, 341, 54, 21" ElementType="Text" Guid="17400a00-303e-4b00-b323-26f1b48f17e1" InformativeScreenshot="0803bdd1e4a4d8962579859381663ed6.jpg" Reference="kR_WOTHvgU-DEAO45HJDzQ/vOAleK_Z-kGn1stCWi5HkA" SearchSteps="Selector" Version="V6">
+                          <uix:TargetAnchorable.ElementVisibilityArgument>
+                            <InArgument x:TypeArguments="uix:NElementVisibility">
+                              <Literal x:TypeArguments="uix:NElementVisibility" sap2010:WorkflowViewState.IdRef="Literal`1_78" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.ElementVisibilityArgument>
+                          <uix:TargetAnchorable.FullSelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_81">&lt;webctrl id='SecureMenuTable' tag='TABLE' /&gt;&lt;webctrl tableRow='1' tag='SPAN' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.FullSelectorArgument>
+                          <uix:TargetAnchorable.ScopeSelectorArgument>
+                            <InArgument x:TypeArguments="x:String">
+                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_79">&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;</Literal>
+                            </InArgument>
+                          </uix:TargetAnchorable.ScopeSelectorArgument>
+                          <uix:TargetAnchorable.WaitForReadyArgument>
+                            <InArgument x:TypeArguments="uix:NWaitForReady">
+                              <Literal x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="Literal`1_80" Value="Interactive" />
+                            </InArgument>
+                          </uix:TargetAnchorable.WaitForReadyArgument>
+                        </uix:TargetAnchorable>
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                  </Sequence>
+                </ActivityAction>
+              </uix:NApplicationCard.Body>
+              <uix:NApplicationCard.CloseMode>
+                <InArgument x:TypeArguments="uix:NAppCloseMode">
+                  <Literal x:TypeArguments="uix:NAppCloseMode" sap2010:WorkflowViewState.IdRef="Literal`1_6" />
+                </InArgument>
+              </uix:NApplicationCard.CloseMode>
+              <uix:NApplicationCard.HealingAgentBehavior>
+                <InArgument x:TypeArguments="uix:NHealingAgentBehavior">
+                  <Literal x:TypeArguments="uix:NHealingAgentBehavior" sap2010:WorkflowViewState.IdRef="Literal`1_7" />
+                </InArgument>
+              </uix:NApplicationCard.HealingAgentBehavior>
+              <uix:NApplicationCard.OCREngine>
+                <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+                  <ActivityFunc.Argument>
+                    <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+                  </ActivityFunc.Argument>
+                </ActivityFunc>
+              </uix:NApplicationCard.OCREngine>
+              <uix:NApplicationCard.OpenMode>
+                <InArgument x:TypeArguments="uix:NAppOpenMode">
+                  <Literal x:TypeArguments="uix:NAppOpenMode" sap2010:WorkflowViewState.IdRef="Literal`1_5" Value="IfNotOpen" />
+                </InArgument>
+              </uix:NApplicationCard.OpenMode>
+              <uix:NApplicationCard.TargetApp>
+                <uix:TargetApp Area="-8, -8, 1936, 1048" BrowserType="Chrome" ContentHash="siRGTTsrfEytqsutyqsGig" IconBase64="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" InformativeScreenshot="de5bd4cc0aa32599d245c0ae4a7ce900.jpg" Reference="kR_WOTHvgU-DEAO45HJDzQ/RhoLRixgD0mUxcZMuEA8tQ" Version="V3">
+                  <uix:TargetApp.Selector>
+                    <InArgument x:TypeArguments="x:String">
+                      <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_8">&lt;html app='chrome.exe' title='ForwardHealth Portal' /&gt;</Literal>
+                    </InArgument>
+                  </uix:TargetApp.Selector>
+                  <uix:TargetApp.Url>
+                    <InArgument x:TypeArguments="x:String">
+                      <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_9">https://www.forwardhealth.wi.gov/WIPortal/default.aspx</Literal>
+                    </InArgument>
+                  </uix:TargetApp.Url>
+                </uix:TargetApp>
+              </uix:NApplicationCard.TargetApp>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NApplicationCard>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+      <ui:ForEachRow.CurrentIndex>
+        <OutArgument x:TypeArguments="x:Int32">
+          <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="loopIndex" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_2" />
+        </OutArgument>
+      </ui:ForEachRow.CurrentIndex>
+      <ui:ForEachRow.DataTable>
+        <InArgument x:TypeArguments="sd:DataTable">
+          <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="excelDataTable" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_1" />
+        </InArgument>
+      </ui:ForEachRow.DataTable>
+    </ui:ForEachRow>
+  </Sequence>
+</Activity>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="cxqU2htqDE-r4DBZ0S5mMA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="forwardhealth.wi.gov/WIPortal/subsystem/eligibility/enrollment.aspx" CVScreenId="a58633ba-b11f-4d65-8405-95ae4698b58f" CvTextArea="63, 675, 87, 15" CvTextArgument="Benefit Plan" CvType="Text" DesignTimeRectangle="63, 675, 87, 14" ElementType="Text" ElementVisibilityArgument="Interactive" Guid="a5227ca2-8ea1-46a4-811e-9aa9ac97f5da" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="59, 703, 1680, 25" ElementType="Text" FuzzySelectorArgument="&lt;webctrl class='iC_DataList' tag='TABLE' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;&lt;webctrl type='' tag='TH' class='' aaname='*** No rows found ***' matching:class='fuzzy' fuzzylevel:class='0.0' fuzzylevel:aaname='0.0' check:innerText='*** No rows found ***' /&gt;" Guid="05c70535-757b-4af9-bbd6-9e89635c794c" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="83b2329f2110d04ddaff2504ca54c26a.jpg" xmlns="">0uhUQ_ZI8nUucKw87sZ4V2w</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">CheckElement</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

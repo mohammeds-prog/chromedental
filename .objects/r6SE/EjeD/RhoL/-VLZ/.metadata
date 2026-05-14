@@ -1,0 +1,14 @@
+﻿{
+  "Name": "BC+ Standard Plan (No C…",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "-VLZ3Ld6zka8aAl5xRGVCA",
+  "Reference": "kR_WOTHvgU-DEAO45HJDzQ/-VLZ3Ld6zka8aAl5xRGVCA",
+  "ParentRef": "kR_WOTHvgU-DEAO45HJDzQ/RhoLRixgD0mUxcZMuEA8tQ",
+  "Created": "2026-05-08T20:23:19.1296183Z",
+  "Updated": "2026-05-08T20:23:19.1296183Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=25.10.31.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.12.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

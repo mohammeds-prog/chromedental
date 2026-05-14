@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Benefit Plan(5)",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "e_-zZd88oEmJZ_OixqQdRg",
+  "Reference": "kR_WOTHvgU-DEAO45HJDzQ/e_-zZd88oEmJZ_OixqQdRg",
+  "ParentRef": "kR_WOTHvgU-DEAO45HJDzQ/RhoLRixgD0mUxcZMuEA8tQ",
+  "Created": "2026-05-11T14:25:26.5055149Z",
+  "Updated": "2026-05-11T14:25:26.5055149Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=25.10.31.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.12.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
