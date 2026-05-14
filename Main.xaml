@@ -286,10 +286,9 @@
       <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence sap:VirtualizedContainerService.HintSize="1281,7735" sap2010:WorkflowViewState.IdRef="Sequence_58">
+  <Sequence sap:VirtualizedContainerService.HintSize="1281,7878" sap2010:WorkflowViewState.IdRef="Sequence_58">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="variable2" />
-      <Variable x:TypeArguments="x:Int32" Name="rowIndex" />
       <Variable x:TypeArguments="x:String" Name="GROUP" />
       <Variable x:TypeArguments="sd:DataTable" Name="excelDataTable" />
       <Variable x:TypeArguments="x:String" Name="enddate" />
@@ -301,7 +300,8 @@
       <Variable x:TypeArguments="x:String" Name="outputFilePath" />
       <Variable x:TypeArguments="x:String" Name="full_text" />
       <Variable x:TypeArguments="x:Boolean" Name="Inactive" />
-      <Variable x:TypeArguments="x:Int32" Name="loopIndex" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="rowIndex" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="loopIndex" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -326,13 +326,13 @@
         </InArgument>
       </ui:ReadRange.WorkbookPath>
     </ui:ReadRange>
-    <ui:ForEachRow ColumnNames="{x:Null}" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="628,7406" sap2010:WorkflowViewState.IdRef="ForEachRow_6">
+    <ui:ForEachRow ColumnNames="{x:Null}" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="628,7549" sap2010:WorkflowViewState.IdRef="ForEachRow_6">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="626,7233" sap2010:WorkflowViewState.IdRef="Sequence_57">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="626,7376" sap2010:WorkflowViewState.IdRef="Sequence_57">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -386,13 +386,13 @@
                 </InArgument>
               </ui:LogMessage.Message>
             </ui:LogMessage>
-            <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome ForwardHealth Portal" sap:VirtualizedContainerService.HintSize="592,6473" sap2010:WorkflowViewState.IdRef="NApplicationCard_8" InteractionMode="DebuggerApi" ScopeGuid="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" Version="V2">
+            <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome ForwardHealth Portal" sap:VirtualizedContainerService.HintSize="592,6616" sap2010:WorkflowViewState.IdRef="NApplicationCard_8" InteractionMode="DebuggerApi" ScopeGuid="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" Version="V2">
               <uix:NApplicationCard.Body>
                 <ActivityAction x:TypeArguments="x:Object">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="590,6279" sap2010:WorkflowViewState.IdRef="Sequence_56">
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="590,6422" sap2010:WorkflowViewState.IdRef="Sequence_56">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -875,7 +875,7 @@
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                     </ui:GetFullText>
-                    <If DisplayName="If" sap:VirtualizedContainerService.HintSize="556,4259" sap2010:WorkflowViewState.IdRef="If_8">
+                    <If DisplayName="If" sap:VirtualizedContainerService.HintSize="556,4402" sap2010:WorkflowViewState.IdRef="If_8">
                       <If.Condition>
                         <InArgument x:TypeArguments="x:Boolean">
                           <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="Inactive = True" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_9" />
@@ -900,12 +900,7 @@
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <ui:ExcelWriteCell DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_5">
-                                    <ui:ExcelWriteCell.Cell>
-                                      <InArgument x:TypeArguments="x:String">
-                                        <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_92">A1</Literal>
-                                      </InArgument>
-                                    </ui:ExcelWriteCell.Cell>
+                                  <ui:ExcelWriteCell Cell="[&quot;G&quot; &amp; (loopIndex + 2).ToString()]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_5">
                                     <ui:ExcelWriteCell.SheetName>
                                       <InArgument x:TypeArguments="x:String">
                                         <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_94">Sheet1</Literal>
@@ -934,7 +929,7 @@
                         </Sequence>
                       </If.Then>
                       <If.Else>
-                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="554,3756" sap2010:WorkflowViewState.IdRef="Sequence_55">
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="554,3899" sap2010:WorkflowViewState.IdRef="Sequence_55">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -952,7 +947,7 @@
                               </InArgument>
                             </Assign.Value>
                           </Assign>
-                          <If DisplayName="Check if enddate is before date_ofservice for B14 logic" sap:VirtualizedContainerService.HintSize="520,3521" sap2010:WorkflowViewState.IdRef="If_7">
+                          <If DisplayName="Check if enddate is before date_ofservice for B14 logic" sap:VirtualizedContainerService.HintSize="520,3664" sap2010:WorkflowViewState.IdRef="If_7">
                             <If.Condition>
                               <InArgument x:TypeArguments="x:Boolean">
                                 <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="Date.Parse(enddate) &lt; Date.Parse(date_ofservice)" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_11" />
@@ -977,12 +972,7 @@
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                           </scg:Dictionary>
                                         </sap:WorkflowViewStateService.ViewState>
-                                        <ui:ExcelWriteCell DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_6">
-                                          <ui:ExcelWriteCell.Cell>
-                                            <InArgument x:TypeArguments="x:String">
-                                              <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_130">A1</Literal>
-                                            </InArgument>
-                                          </ui:ExcelWriteCell.Cell>
+                                        <ui:ExcelWriteCell Cell="[&quot;G&quot; &amp; (loopIndex + 2).ToString()]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_6">
                                           <ui:ExcelWriteCell.SheetName>
                                             <InArgument x:TypeArguments="x:String">
                                               <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_132">Sheet1</Literal>
@@ -1011,7 +1001,7 @@
                               </Sequence>
                             </If.Then>
                             <If.Else>
-                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="518,3027" sap2010:WorkflowViewState.IdRef="Sequence_52">
+                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="518,3170" sap2010:WorkflowViewState.IdRef="Sequence_52">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1045,6 +1035,17 @@
                                           <Literal x:TypeArguments="uix:NWaitForReady" sap2010:WorkflowViewState.IdRef="Literal`1_123" Value="Interactive" />
                                         </InArgument>
                                       </uix:TargetAnchorable.WaitForReadyArgument>
+                                    </uix:TargetAnchorable>
+                                  </uix:NGetText.Target>
+                                </uix:NGetText>
+                                <uix:NGetText DisplayName="Get Text 'Name'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="484,143" sap2010:WorkflowViewState.IdRef="NGetText_12" ScopeIdentifier="bc8a3436-dbd6-4e2e-91c8-9f867dcf249f" TextString="[patientName]" Version="V5">
+                                  <uix:NGetText.Target>
+                                    <uix:TargetAnchorable BrowserURL="forwardhealth.wi.gov/WIPortal/Subsystem/eligibility/enrollment.aspx" ContentHash="AI_fSP0dNE6if7u9grYKcQ" DesignTimeRectangle="421, 370, 345, 20" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl name='ctl00$MainContent$GenericPageCtrl1$ctl02$RecipientInfoPanel$ctl01$ctl01$LastName$mb_LastName' type='text' tag='INPUT' class='iC_LabelModeText nocontext' aaname='' matching:name='fuzzy' fuzzylevel:name='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="63d0faa2-12c1-4dc8-8180-754ad15f24be" InformativeScreenshot="6ee0e96aa5340ab969e8d5603dbfa8cb.jpg" IsResponsive="True" Reference="kR_WOTHvgU-DEAO45HJDzQ/xlyEB3L98EOWie2U2PyMEQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Eligibility Verification' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                                      <uix:TargetAnchorable.Anchors>
+                                        <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                                          <uix:Target DesignTimeRectangle="374, 368, 38, 16" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl aaname='Name' type='' tag='A' class='iC_HelpLinkNoStyle' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Name' /&gt;" Guid="99f15d2e-522f-4072-a7aa-44420b11b2e5" SearchSteps="FuzzySelector" />
+                                        </scg:List>
+                                      </uix:TargetAnchorable.Anchors>
                                     </uix:TargetAnchorable>
                                   </uix:NGetText.Target>
                                 </uix:NGetText>
@@ -1109,7 +1110,7 @@
                                     </OutArgument>
                                   </Assign.To>
                                   <Assign.Value>
-                                    <InArgument x:TypeArguments="x:String">[CurrentRow(0).ToString().Replace(",", "")]</InArgument>
+                                    <InArgument x:TypeArguments="x:String">[patientName.ToUpper()]</InArgument>
                                   </Assign.Value>
                                 </Assign>
                                 <Assign DisplayName="Build combined name and DOB string" sap:VirtualizedContainerService.HintSize="484,175" sap2010:WorkflowViewState.IdRef="Assign_32">
